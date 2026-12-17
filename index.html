@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#242424">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vault">
+<meta name="robots" content="noindex">
+<title>Vault</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" inert>
+
+  <header class="top">
+    <svg class="top-bg" aria-hidden="true" viewBox="0 0 390 340" preserveAspectRatio="xMaxYMin slice">
+      <defs>
+        <pattern id="bal-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#FFFFFF" fill-opacity="0.17"/></pattern>
+        <radialGradient id="bal-fade" cx="360" cy="20" r="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+        <mask id="bal-mask"><rect width="390" height="340" fill="url(#bal-fade)"/></mask>
+      </defs>
+      <g mask="url(#bal-mask)">
+        <rect width="390" height="340" fill="url(#bal-dots)"/>
+        <g fill="none" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1">
+          <circle cx="360" cy="20" r="70"/><circle cx="360" cy="20" r="120"/><circle cx="360" cy="20" r="170"/><circle cx="360" cy="20" r="220"/><circle cx="360" cy="20" r="270"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="top-row">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="3" y="3" width="28" height="25" rx="5" stroke="#FFFFFF" stroke-width="2.2"/><path d="M8 28v3M26 28v3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><path d="M8 10v10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.5" cy="15.5" r="6" stroke="#C9572B" stroke-width="2.2"/><circle cx="19.5" cy="15.5" r="1.8" fill="#C9572B"/><path d="M19.5 8v2M19.5 21v2M12 15.5h2M25 15.5h2" stroke="#C9572B" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="brand-name">Vault</span>
+    </div>
+    <button class="btn icon-btn" id="settingsBtn" type="button" aria-label="Настройки">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    </div>
+
+    <h1 class="phrase" id="phrase"></h1>
+
+    <div class="meta">
+      <div class="meta-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9572B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg>
+        <span id="curCount">3 валюты</span>
+      </div>
+      <div class="meta-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C4C4C4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="updated">Обновлено —</span>
+      </div>
+      <div class="notice" id="notice" role="status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main class="sheet">
+    <div class="handle" aria-hidden="true"></div>
+    <h2 class="sheet-title">Мои балансы</h2>
+    <div class="cards" id="cards"></div>
+
+    <section class="forecast" id="forecast" hidden aria-labelledby="fcTitle">
+      <div class="fc-head">
+        <h2 class="sheet-title" id="fcTitle">Прогноз</h2>
+        <p class="fc-note">При том же темпе, что за последние 3 месяца</p>
+      </div>
+      <div class="fc-card" id="fcList"></div>
+    </section>
+    <p class="hint" id="hint">Нажмите на карандаш, чтобы изменить сумму</p>
+  </main>
+</div>
+
+<!-- Окно «Изменить баланс» -->
+<div class="overlay" id="editOverlay" hidden>
+  <form class="dialog" id="editForm" role="dialog" aria-modal="true" aria-labelledby="editTitle" novalidate>
+    <div class="handle" aria-hidden="true"></div>
+    <div class="dlg-head">
+      <div class="cur-icon cur-icon--accent" id="editSymbol">$</div>
+      <div class="dlg-head-text">
+        <h2 id="editTitle">Изменить баланс</h2>
+        <div class="dlg-sub" id="editSub"></div>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="Действие">
+      <button type="button" class="btn seg-btn" id="modeAdd" aria-pressed="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Добавить
+      </button>
+      <button type="button" class="btn seg-btn" id="modeSub" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+        Вычесть
+      </button>
+    </div>
+    <div class="field">
+      <label for="amount" id="amountLabel">Добавить сумму, USD</label>
+      <div class="amt">
+        <span class="amt-prefix" id="amtPrefix">+$</span>
+        <input id="amount" class="amt-input" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0">
+      </div>
+      <div class="result">
+        <span>Станет</span>
+        <span class="result-val" id="result"></span>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn act act--ghost" id="cancelBtn">Отмена</button>
+      <button type="submit" class="btn act act--main" id="saveBtn">Добавить</button>
+    </div>
+  </form>
+</div>
+
+<!-- Окно «Синхронизация» -->
+<div class="overlay" id="setupOverlay" hidden>
+  <form class="dialog" id="setupForm" role="dialog" aria-modal="true" aria-labelledby="setupTitle" novalidate>
+    <div class="handle" aria-hidden="true"></div>
+    <div class="dlg-head">
+      <div class="cur-icon cur-icon--accent" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </div>
+      <div class="dlg-head-text">
+        <h2 id="setupTitle">Синхронизация</h2>
+        <div class="dlg-sub">Балансы хранятся в приватном репозитории GitHub</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="repoInput">Репозиторий</label>
+      <input id="repoInput" class="txt-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/repo">
+    </div>
+    <div class="field">
+      <label for="tokenInput">Токен GitHub</label>
+      <input id="tokenInput" class="txt-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <p class="field-note">Fine-grained токен только на этот репозиторий, Contents: Read and write. Хранится только на этом устройстве.</p>
+    </div>
+    <p class="form-error" id="setupError" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn act act--ghost" id="setupCancel">Отмена</button>
+      <button type="submit" class="btn act act--main" id="setupSave">Подключить</button>
+    </div>
+    <div class="link-row">
+      <button type="button" class="btn link-btn" id="disconnectBtn" hidden>Отключить устройство</button>
+    </div>
+  </form>
+</div>
+
+<!-- Окно «Настройки» -->
+<div class="overlay" id="settingsOverlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="handle" aria-hidden="true"></div>
+    <h2 class="dlg-title" id="settingsTitle">Настройки</h2>
+
+    <section class="set-group" aria-labelledby="setCurTitle">
+      <h3 class="set-label" id="setCurTitle">Валюты на главном экране</h3>
+      <div class="set-list" id="curToggles"></div>
+    </section>
+
+    <section class="set-group" aria-labelledby="setFcTitle">
+      <h3 class="set-label" id="setFcTitle">Прогноз</h3>
+      <div class="set-list">
+        <div class="set-row">
+          <span class="set-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></span>
+          <span class="set-text"><span class="set-name">Показывать прогноз</span><span class="set-hint">К концу года по темпу за 3 месяца</span></span>
+          <button type="button" class="btn switch" role="switch" id="forecastSwitch" aria-label="Показывать прогноз"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="set-group" aria-labelledby="setSecTitle">
+      <h3 class="set-label" id="setSecTitle">Доступ</h3>
+      <div class="set-list">
+        <button type="button" class="btn set-row" id="changePinBtn">
+          <span class="set-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="set-text"><span class="set-name">PIN-код</span><span class="set-hint">Сменить · спрашивается через 5 минут</span></span>
+          <svg class="set-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="btn set-row" id="openSyncBtn">
+          <span class="set-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 7 19h10.5z"/></svg></span>
+          <span class="set-text"><span class="set-name">Токен GitHub</span><span class="set-hint" id="syncHint">Не подключено</span></span>
+          <svg class="set-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <button type="button" class="btn act act--ghost" id="settingsDone">Готово</button>
+  </div>
+</div>
+
+<!-- Экран PIN-кода. Виден с самого начала, чтобы суммы не мелькали до проверки. -->
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-top">
+    <svg width="44" height="44" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="3" y="3" width="28" height="25" rx="5" stroke="#FFFFFF" stroke-width="2.2"/><path d="M8 28v3M26 28v3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><path d="M8 10v10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.5" cy="15.5" r="6" stroke="#C9572B" stroke-width="2.2"/><circle cx="19.5" cy="15.5" r="1.8" fill="#C9572B"/><path d="M19.5 8v2M19.5 21v2M12 15.5h2M25 15.5h2" stroke="#C9572B" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <h2 class="lock-title" id="lockTitle">Введите PIN-код</h2>
+    <p class="lock-sub" id="lockSub" role="status" aria-live="polite"></p>
+    <div class="pin-dots" id="pinDots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="keypad" id="keypad">
+    <button type="button" class="btn key" data-key="1">1</button>
+    <button type="button" class="btn key" data-key="2">2</button>
+    <button type="button" class="btn key" data-key="3">3</button>
+    <button type="button" class="btn key" data-key="4">4</button>
+    <button type="button" class="btn key" data-key="5">5</button>
+    <button type="button" class="btn key" data-key="6">6</button>
+    <button type="button" class="btn key" data-key="7">7</button>
+    <button type="button" class="btn key" data-key="8">8</button>
+    <button type="button" class="btn key" data-key="9">9</button>
+    <button type="button" class="btn key key--text" id="lockAlt"></button>
+    <button type="button" class="btn key" data-key="0">0</button>
+    <button type="button" class="btn key key--text" data-key="back" aria-label="Стереть">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7 6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
